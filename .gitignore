@@ -1,0 +1,40 @@
+# Environment variables (NEVER commit these)
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Tests
+coverage/
+*.test.js
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+
+# Docs (keep if needed)
+docs/
+
+# Git
+.git/
+.gitignore
