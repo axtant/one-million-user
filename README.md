@@ -12,47 +12,6 @@ A production-ready backend for a conversational AI chatbot, designed to handle 1
 
 Not just claim it. Demonstrate it with load tests.
 
----
-
-## Architecture
-
-```
-                        ALL USERS (1M)
-                              │
-               ┌──────────────┴──────────────┐
-               │         CLOUDFLARE         │
-               │   DDoS Protection + SSL   │
-               │   Edge Rate Limiting       │
-               └──────────────┬──────────────┘
-                              │
-               ┌──────────────▼──────────────┐
-               │      CLOUD RUN              │
-               │   3+ Auto-scaling Servers  │
-               │   Load Balanced             │
-               └──────────────┬──────────────┘
-                              │
-         ┌────────────────────┼────────────────────┐
-         │                    │                    │
-    ┌────▼────────┐    ┌─────▼──────┐    ┌─────▼────────┐
-    │   CLOUD SQL  │    │  UPSTASH   │    │   RESPONSE   │
-    │  PostgreSQL  │    │   Redis    │    │   SERVICE    │
-    │              │    │            │    │              │
-    │ Sessions     │    │ Rate Lim   │    │ Mock (now)  │
-    │ Messages     │    │ Counters   │    │ Claude (later)
-    │ Conversations│    │ Metrics    │    │              │
-    └─────────────┘    └────────────┘    └──────────────┘
-```
-
-### 3 Layers
-
-| Layer | Technology | What It Does |
-|-------|------------|--------------|
-| **Edge** | Cloudflare | DDoS protection, SSL, rate limiting |
-| **Compute** | Cloud Run | 3+ auto-scaling Fastify servers |
-| **Data** | PostgreSQL + Redis | Persistent storage, shared rate limits |
-
----
-
 ## How It Handles 1M Users
 
 ### The Real Math
