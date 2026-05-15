@@ -32,8 +32,6 @@ coverage/
 docker-compose.override.yml
 .dockerignore
 
-# Docs (keep if needed)
-docs/
 
 # Git
 .git/

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3498db;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2980b9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#27ae60;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e8449;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e74c3c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c0392b;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="#f8f9fa"/>
+
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#2c3e50">Ira Backend — 1 Million User Architecture</text>
+
+  <!-- Users -->
+  <rect x="320" y="60" width="160" height="50" rx="10" fill="url(#grad1)"/>
+  <text x="400" y="90" text-anchor="middle" font-family="Arial" font-size="14" fill="white">1M Users</text>
+
+  <!-- Arrow to Cloudflare -->
+  <path d="M400 110 L400 140" stroke="#7f8c8d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Cloudflare -->
+  <rect x="280" y="150" width="240" height="60" rx="10" fill="#f39c12"/>
+  <text x="400" y="180" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="white">Cloudflare</text>
+  <text x="400" y="198" text-anchor="middle" font-family="Arial" font-size="11" fill="white">DDoS + SSL + Rate Limit</text>
+
+  <!-- Arrow to Cloud Run -->
+  <path d="M400 210 L400 240" stroke="#7f8c8d" stroke-width="2" fill="none"/>
+
+  <!-- Cloud Run Box -->
+  <rect x="200" y="250" width="400" height="80" rx="10" fill="none" stroke="#27ae60" stroke-width="3" stroke-dasharray="5,5"/>
+  <text x="400" y="270" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#27ae60">Cloud Run (Auto-scaling)</text>
+
+  <!-- 3 App Servers -->
+  <rect x="220" y="285" width="100" height="35" rx="5" fill="url(#grad2)"/>
+  <text x="270" y="308" text-anchor="middle" font-family="Arial" font-size="12" fill="white">Server 1</text>
+
+  <rect x="350" y="285" width="100" height="35" rx="5" fill="url(#grad2)"/>
+  <text x="400" y="308" text-anchor="middle" font-family="Arial" font-size="12" fill="white">Server 2</text>
+
+  <rect x="480" y="285" width="100" height="35" rx="5" fill="url(#grad2)"/>
+  <text x="530" y="308" text-anchor="middle" font-family="Arial" font-size="12" fill="white">Server 3</text>
+
+  <!-- Dotted arrow down -->
+  <line x1="400" y1="330" x2="400" y2="355" stroke="#7f8c8d" stroke-width="2" stroke-dasharray="4"/>
+
+  <!-- Database Layer -->
+  <rect x="80" y="365" width="640" height="100" rx="10" fill="none" stroke="#34495e" stroke-width="2"/>
+  <text x="400" y="385" text-anchor="middle" font-family="Arial" font-size="12" fill="#7f8c8d">Data Layer</text>
+
+  <!-- PostgreSQL -->
+  <rect x="120" y="400" width="140" height="50" rx="8" fill="url(#grad1)"/>
+  <text x="190" y="422" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="white">PostgreSQL</text>
+  <text x="190" y="438" text-anchor="middle" font-family="Arial" font-size="10" fill="white">Cloud SQL</text>
+
+  <!-- Redis -->
+  <rect x="300" y="400" width="140" height="50" rx="8" fill="url(#grad3)"/>
+  <text x="370" y="422" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="white">Redis</text>
+  <text x="370" y="438" text-anchor="middle" font-family="Arial" font-size="10" fill="white">Upstash</text>
+
+  <!-- Response Service -->
+  <rect x="480" y="400" width="140" height="50" rx="8" fill="#9b59b6"/>
+  <text x="550" y="422" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="white">Response</text>
+  <text x="550" y="438" text-anchor="middle" font-family="Arial" font-size="10" fill="white">Mock → Claude</text>
+
+  <!-- Arrows from servers to databases -->
+  <path d="M270 320 L190 400" stroke="#7f8c8d" stroke-width="1" fill="none" stroke-dasharray="3"/>
+  <path d="M400 320 L370 400" stroke="#7f8c8d" stroke-width="1" fill="none" stroke-dasharray="3"/>
+  <path d="M530 320 L550 400" stroke="#7f8c8d" stroke-width="1" fill="none" stroke-dasharray="3"/>
+
+  <!-- Capacity Badge -->
+  <rect x="250" y="475" width="300" height="25" rx="5" fill="#ecf0f1"/>
+  <text x="400" y="492" text-anchor="middle" font-family="Arial" font-size="11" fill="#2c3e50">Capacity: 3,000 concurrent | ~300 RPS | 5x headroom</text>
+
+  <!-- Legend -->
+  <rect x="20" y="60" width="15" height="15" fill="#3498db"/>
+  <text x="45" y="72" font-family="Arial" font-size="10" fill="#666">Compute</text>
+
+  <rect x="20" y="80" width="15" height="15" fill="#e74c3c"/>
+  <text x="45" y="92" font-family="Arial" font-size="10" fill="#666">Cache/Rate Limit</text>
+
+  <rect x="20" y="100" width="15" height="15" fill="#9b59b6"/>
+  <text x="45" y="112" font-family="Arial" font-size="10" fill="#666">Response Service</text>
+</svg>
